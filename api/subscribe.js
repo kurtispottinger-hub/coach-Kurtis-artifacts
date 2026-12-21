@@ -20,6 +20,8 @@ export default async function handler(req, res) {
 
   const MAILERLITE_API_KEY = process.env.MAILERLITE_API_KEY;
   const NGC_GROUP_ID = process.env.NGC_GROUP_ID;
+  // Dedicated group that starts the scorecard email sequence (group IDs are not secrets)
+  const SCORECARD_GROUP_ID = process.env.SCORECARD_GROUP_ID || "205041770331898895";
 
   if (!MAILERLITE_API_KEY) {
     console.error("Missing MAILERLITE_API_KEY environment variable");
@@ -39,9 +41,10 @@ export default async function handler(req, res) {
           name: name || "",
           child_name: child_name || "",
           child_age: child_age || "",
-          barrier: barrier || "",
+          barrier_result: barrier || "",
         },
-        groups: NGC_GROUP_ID ? [NGC_GROUP_ID] : [],
+        // Everyone stays on the main list, and the scorecard group starts the book-first sequence
+        groups: [SCORECARD_GROUP_ID, NGC_GROUP_ID].filter(Boolean),
       }),
     });
 

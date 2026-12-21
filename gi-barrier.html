@@ -223,10 +223,17 @@ function GIBarrier() {
       </div>
       <div style={{background:"rgba(230,51,41,0.06)",border:"1px solid rgba(230,51,41,0.25)",borderRadius:"14px",padding:"24px",marginBottom:"16px",textAlign:"center"}}>
         <div style={{color:"#e63329",fontSize:"10px",letterSpacing:"2.5px",textTransform:"uppercase",fontWeight:"700",marginBottom:"10px"}}>Your Next Step</div>
-        <div style={{color:"#fff",fontSize:"18px",fontWeight:"800",marginBottom:"10px",lineHeight:1.4}}>Book {formData.childName}'s Free Player Intelligence Review</div>
-        <div style={{color:"#888",fontSize:"13px",lineHeight:1.7,marginBottom:"18px"}}>A 20 minute call with Coach Kurtis to talk through {formData.childName}'s {b.name.toLowerCase()} and what closing it actually looks like. No hard sell, no obligation.</div>
+        <div style={{color:"#fff",fontSize:"18px",fontWeight:"800",marginBottom:"10px",lineHeight:1.4}}>Start with the book: Brilliant on Tuesday. Invisible on Saturday.</div>
+        <div style={{color:"#888",fontSize:"13px",lineHeight:1.7,marginBottom:"18px"}}>It shows you which kind of Saturday Gap {formData.childName} has, what to say on the touchline and the drive home, and 8 home practices that take 15 to 20 minutes. £9.99, and you get it straight away as a PDF.</div>
+        <a href="https://coachkurtis.systeme.io/bookwaitlist" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
+          <button style={btn}>See the Book</button>
+        </a>
+      </div>
+      <div style={{background:"#0a0a0a",border:"1px solid #181818",borderRadius:"14px",padding:"20px",marginBottom:"16px",textAlign:"center"}}>
+        <div style={{color:"#777",fontSize:"13px",fontWeight:"700",marginBottom:"6px"}}>Prefer to talk it through first?</div>
+        <div style={{color:"#555",fontSize:"12px",lineHeight:1.7,marginBottom:"14px"}}>Book a free 20 minute Player Intelligence Review with Coach Kurtis to talk through {formData.childName}'s {b.name.toLowerCase()}. No hard sell, no obligation.</div>
         <a href={`https://calendly.com/coachkurtis?name=${encodeURIComponent(formData.name)}&email=${encodeURIComponent(formData.email)}&a1=${encodeURIComponent(b.name+" \u2014 "+formData.childName+", age "+formData.childAge)}`} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-          <button style={btn}>Book My Free Player Intelligence Review</button>
+          <button style={{...btn,background:"transparent",border:"1px solid #2a2a2a",color:"#888"}}>Book My Free Player Intelligence Review</button>
         </a>
       </div>
       <div style={divider}/>

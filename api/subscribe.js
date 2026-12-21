@@ -43,8 +43,9 @@ export default async function handler(req, res) {
           child_age: child_age || "",
           barrier_result: barrier || "",
         },
-        // Everyone stays on the main list, and the scorecard group starts the book-first sequence
-        groups: [SCORECARD_GROUP_ID, NGC_GROUP_ID].filter(Boolean),
+        // Main list first. The scorecard group is added in a separate step below,
+        // because MailerLite only starts the sequence on a fresh group join.
+        groups: NGC_GROUP_ID ? [NGC_GROUP_ID] : [],
       }),
     });
 
@@ -53,6 +54,18 @@ export default async function handler(req, res) {
     if (!mlResponse.ok) {
       console.error("MailerLite error:", data);
       return res.status(mlResponse.status).json({ error: "MailerLite request failed", details: data });
+    }
+
+    // Join the scorecard group as its own step so the book-first sequence starts
+    const subscriberId = data && data.data && data.data.id;
+    if (subscriberId && SCORECARD_GROUP_ID) {
+      const groupResponse = await fetch(
+        `https://connect.mailerlite.com/api/subscribers/${subscriberId}/groups/${SCORECARD_GROUP_ID}`,
+        { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${MAILERLITE_API_KEY}` } }
+      );
+      if (!groupResponse.ok) {
+        console.error("Scorecard group join failed:", await groupResponse.json().catch(() => ({})));
+      }
     }
 
     return res.status(200).json({ success: true });
